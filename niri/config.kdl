@@ -16,10 +16,17 @@ gestures {
     }
 }
 
+// CAPITAINE CURSORS
 cursor {
-    xcursor-theme "Bibata-Modern-Classic"
-    xcursor-size 20
+    xcursor-theme "capitaine-cursors"
+    xcursor-size 24
 }
+
+// BIBATA CURSORS
+// cursor {
+//     xcursor-theme "Bibata-Modern-Classic"
+//     xcursor-size 18
+// }
 
 input {
     keyboard {
@@ -57,9 +64,20 @@ input {
     position x=1280 y=0
 }
 
+// Sets overview (super+o) bg to wallpaper
 layer-rule {
     match namespace="^wallpaper$"
     place-within-backdrop true
+}
+
+layer-rule {
+       match namespace="waybar"
+             background-effect {
+                   xray false
+                   blur true
+                   noise 0.05
+                   saturation 3
+              }
 }
 
 layout {
@@ -91,6 +109,10 @@ layout {
 
        
     }
+
+    focus-ring {
+	    off
+    }
     
     
     struts {
@@ -101,9 +123,12 @@ layout {
     }
 }
 
+
 // Startup Apps
 spawn-at-startup "waybar"
-spawn-at-startup "swaybg" "-i" "/home/ayush/Wallpapers/iss.jpg"
+spawn-at-startup "swaybg" "-i" "/home/j/Wallpapers/idk.jpg" "-m" "fill"
+spawn-at-startup "mako"
+spawn-at-startup "/home/j/.config/waybar/scripts/spotify-color.sh"
 // spawn-at-startup "Xwayland" "-noreset"
 // spawn-at-startup "musicpresence &"
 
@@ -124,15 +149,21 @@ window-rule {
     open-floating true
 }
 
+// always open dolphin as floating
 // window-rule {
-//     match app-id="^Alacritty$"
+//     match app-id=r#"dolphin$"#
+//     open-floating true
 //
-//     // Forces Niri to apply its compositor-side blur
-//     background-effect {
-//         blur true
-//         xray true
-//     }
 // }
+
+window-rule {
+    match app-id="^Alacritty$"
+
+    background-effect {
+        blur true
+        xray true
+    }
+}
 
 
 window-rule {
@@ -148,7 +179,7 @@ binds {
     // App Launch etc. Binds
     Mod+Return { spawn "alacritty"; }
     Mod+Space { spawn-sh "fuzzel"; }
-    Super+L { spawn "hyprlock"; }
+    Super+L { spawn-sh "swaylock -i /home/j/Wallpapers/cat-wall.png"; }
     Super+Shift+Escape { spawn "wlogout"; }
     Mod+Shift+S { spawn-sh "grim -g \"$(slurp)\" - | wl-copy"; } // Selected region screenshot
     Mod+Shift+L { spawn-sh "grim - | wl-copy"; } // Full-screen screenshot
