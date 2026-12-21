@@ -1,9 +1,7 @@
 
-@import "spotify-colors.css";
-
 * {
-    font-family: JetBrainsMono Nerd Font Propo;
-    /* font-family: MesloLGS Nerd Font Mono; */
+    /* font-family: JetBrainsMono Nerd Font Propo; */
+    font-family: Iosevka Nerd Font;
     /* font-weight: bold; */
     font-size: 14px;
     border: none;
@@ -12,10 +10,11 @@
 }
 
 window#waybar {
-    /* background-color: #121212; */
     background-color: rgba(12, 12, 12, 0.82);
+    /* background-color: rgb(12, 12, 12); */
     color: #e3e1e9;
     transition: background-color 0.3s ease;
+    /* border-radius: 10px; */
 }
 
 .modules-left,
@@ -23,7 +22,6 @@ window#waybar {
 .modules-right {
     padding: 0px 0px;
 }
-
 
 #workspaces button {
     padding: 0px 7px;
@@ -70,6 +68,11 @@ window#waybar {
 #mpris {
     padding: 0px 10px;
     color: #e3e1e9;
+}
+
+#mpris {
+    /* color: #1DB954; */
+    color: #1ED760;
 }
 
 #battery {
