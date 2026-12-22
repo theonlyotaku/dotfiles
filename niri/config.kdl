@@ -154,7 +154,7 @@ layout {
 
 spawn-at-startup "waybar"
 // spawn-at-startup "swaybg" "-i" "/home/j/Wallpapers/johnny_silverhand.png" "-m" "fill"
-spawn-at-startup "sh" "-c" r#"swaybg -i "$(find ~/Wallpapers/active -type f \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' \) | shuf -n 1)" -m fill"#
+spawn-at-startup "python3" "/home/j/.config/niri/scripts/random_wall.py"
 spawn-at-startup "mako"
 spawn-at-startup "vicinae" "server"
 
